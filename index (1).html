@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sindhri Restaurant — Sukkur's Finest Since 2004</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0F0500; color: #2C2C2C; }
+  .hero { background: linear-gradient(135deg, #1A0800 0%, #3D1200 50%, #1A0800 100%); padding: 0 0 40px 0; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, #C8860A, #F0B040, #C8860A); }
+  .hero-inner { max-width: 700px; margin: 0 auto; padding: 40px 20px 0; }
+  .badge-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+  .badge { font-size: 11px; font-weight: 700; padding: 5px 14px; border-radius: 20px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .badge-gold { background: #C8860A; color: #FFF8E0; }
+  .badge-green { background: #1A6B3A; color: #D0F0DF; }
+  .hero h1 { font-size: clamp(22px, 5vw, 34px); color: #FFF0E0; font-weight: 700; line-height: 1.3; margin-bottom: 12px; }
+  .hero-sub { font-size: 14px; color: #C09060; line-height: 1.6; margin-bottom: 30px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 580px; margin: 0 auto; }
+  .stat { background: rgba(255,255,255,0.07); border: 1px solid rgba(200,134,10,0.3); border-radius: 10px; padding: 14px 10px; text-align: center; }
+  .stat-num { font-size: 20px; font-weight: 700; color: #F0B040; display: block; }
+  .stat-lbl { font-size: 10px; color: #A07850; margin-top: 3px; display: block; }
+  .main { background: #FAFAF6; }
+  .container { max-width: 700px; margin: 0 auto; padding: 36px 20px; }
+  .quote-block { border-left: 4px solid #C8860A; padding: 14px 20px; background: #FFF8EE; border-radius: 0 10px 10px 0; margin-bottom: 24px; }
+  .quote-block p { font-size: 15px; font-style: italic; color: #7B2D00; line-height: 1.7; }
+  .body-text { font-size: 15px; line-height: 1.85; color: #333; margin-bottom: 16px; }
+  .divider { display: flex; align-items: center; gap: 12px; margin: 28px 0; }
+  .divider-line { flex: 1; height: 1px; background: #E8D0A0; }
+  .divider-dot { width: 8px; height: 8px; background: #C8860A; border-radius: 50%; }
+  .sec-title { font-size: 20px; font-weight: 700; color: #1A0800; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid #C8860A; }
+  
+  /* DISH CARDS WITH IMAGES */
+  .dish-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 16px 0 20px; }
+  .dish-card { background: #FFF8EE; border: 1px solid #E8C880; border-radius: 12px; overflow: hidden; }
+  .dish-img { width: 100%; height: 200px; object-fit: cover; object-position: center; display: block; }
+  .dish-body { padding: 14px 16px; }
+  .dish-name { font-size: 15px; font-weight: 700; color: #1A0800; margin-bottom: 5px; }
+  .dish-desc { font-size: 12px; color: #7B5030; line-height: 1.5; }
+  .dish-tag { display: inline-block; background: #C8860A; color: #FFF8E0; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 8px; }
+
+  .highlight { background: #FFF4E0; border: 1.5px solid #C8860A; border-radius: 10px; padding: 18px 20px; margin: 20px 0; }
+  .highlight p { font-size: 14px; color: #4A2800; line-height: 1.75; }
+  .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+  .svc-item { background: #F5F5F0; border: 1px solid #E0D0A0; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #333; font-weight: 600; }
+  .svc-item span { color: #1A6B3A; margin-right: 6px; }
+  .info-table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+  .info-table tr:nth-child(odd) { background: #FFF8EE; }
+  .info-table tr:nth-child(even) { background: #FFF4E0; }
+  .info-table td { padding: 12px 14px; font-size: 13px; border: 1px solid #E8D0A0; vertical-align: top; }
+  .info-table .label { font-weight: 700; color: #7B2D00; width: 110px; }
+  .verdict { background: linear-gradient(135deg, #1A0800, #3D1200); border-radius: 12px; padding: 28px 24px; margin: 28px 0; border-top: 3px solid #C8860A; }
+  .verdict p { font-size: 14px; color: #F0C090; line-height: 1.8; margin-bottom: 12px; }
+  .verdict p:last-child { margin: 0; color: #F0B040; font-weight: 700; font-size: 15px; }
+  .contact-box { background: #FFF8EE; border: 2px solid #C8860A; border-radius: 12px; padding: 24px; margin-top: 10px; }
+  .contact-title { font-size: 16px; font-weight: 700; color: #1A0800; margin-bottom: 16px; text-align: center; }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .contact-item { display: flex; align-items: flex-start; gap: 10px; }
+  .contact-icon { font-size: 18px; margin-top: 1px; }
+  .contact-label { font-size: 11px; color: #7B5030; font-weight: 700; display: block; }
+  .contact-val { font-size: 13px; color: #1A0800; font-weight: 600; }
+  footer { background: #1A0800; text-align: center; padding: 20px; border-top: 3px solid #C8860A; }
+  footer p { font-size: 12px; color: #A07850; }
+  footer strong { color: #F0B040; }
+
+  .food-photos { margin: 20px 0 28px; }
+  .photo-title { font-size: 16px; font-weight: 700; color: #1A0800; margin-bottom: 14px; text-align: center; }
+  .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .photo-card { border-radius: 12px; overflow: hidden; border: 2px solid #E8C880; box-shadow: 0 4px 15px rgba(200,134,10,0.15); }
+  .photo-card img { width: 100%; height: 220px; object-fit: cover; object-position: center 30%; display: block; }
+  .photo-caption { background: #1A0800; color: #F0C090; font-size: 12px; padding: 10px 14px; text-align: center; font-weight: 600; }
+
+  @media (max-width: 480px) { .stats { grid-template-columns: repeat(2, 1fr); } .hero h1 { font-size: 20px; } }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="badge-row">
+      <span class="badge badge-gold">Since 2004 — 20+ Years</span>
+      <span class="badge badge-green">Always Open 24/7</span>
+    </div>
+    <h1>Sindhri Restaurant: Sukkur's Most Trusted Name in Authentic Flavor</h1>
+    <p class="hero-sub">New Bus Stand, Shikarpur Road, Sukkur Lines — where real taste has lived for over two decades.</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-num">5,192</span><span class="stat-lbl">Reviews</span></div>
+      <div class="stat"><span class="stat-num">92%</span><span class="stat-lbl">Recommend</span></div>
+      <div class="stat"><span class="stat-num">20+</span><span class="stat-lbl">Years</span></div>
+      <div class="stat"><span class="stat-num">24/7</span><span class="stat-lbl">Always Open</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="main">
+  <div class="container">
+    <div class="quote-block">
+      <p>"There's Biryani, and then there's Biryani Done The Right Way. At Sindhri, every grain tells a story of authentic Sindhi flavor."</p>
+    </div>
+    <p class="body-text">Some restaurants open and close within a year. And then there are places like Sindhri Restaurant — establishments that stand the test of time because they never compromise on what matters most: real taste, real quality, and real hospitality.</p>
+    <p class="body-text">Since 2004, Sindhri Restaurant has been a landmark in Sukkur. Located at New Bus Stand on Shikarpur Road, it is the kind of place locals have grown up going to — for family dinners, late night cravings, and every celebration in between. With over 5,192 reviews and 92% of customers recommending it, the numbers speak for themselves. But numbers never tell the full story. The food does.</p>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+    <h2 class="sec-title">The Food — What Makes Sindhri Different</h2>
+    <p class="body-text">Sindhri does not try to be everything to everyone. It masters what it knows and serves it with pride. The menu is a journey through flavors both traditional and bold — from the depths of authentic Sindhi cuisine to premium grilled cuts that rival any steakhouse in the country.</p>
+
+    <!-- FOOD PHOTOS -->
+    <div class="food-photos">
+      <h3 class="photo-title">📸 Straight From Their Kitchen</h3>
+      <div class="photo-grid">
+        <div class="photo-card">
+          <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=80" alt="Sindhri Biryani" />
+          <div class="photo-caption">🍛 Biryani Done The Right Way — Sindhri Signature</div>
+        </div>
+        <div class="photo-card">
+          <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=600&q=80" alt="Sindhri Steak" />
+          <div class="photo-caption">🥩 A Journey of Real Taste — Premium Steak</div>
+        </div>
+      </div>
+    </div>
+
+        <div class="dish-grid">
+      <div class="dish-card">
+        <img class="dish-img" src="BIRYANI_PLACEHOLDER" alt="Sindhri Biryani">
+        <div class="dish-body">
+          <span class="dish-tag">Signature Dish</span>
+          <div class="dish-name">🍛 Sindhri Biryani — Done The Right Way</div>
+          <div class="dish-desc">Infused with the rich aroma of saffron and traditional spices. A tribute to Sindhi heritage. Every grain tells a story. Nothing beats the original.</div>
+        </div>
+      </div>
+      <div class="dish-card">
+        <img class="dish-img" src="STEAK_PLACEHOLDER" alt="Sindhri Premium Steak">
+        <div class="dish-body">
+          <span class="dish-tag">Chef's Special</span>
+          <div class="dish-name">🥩 Premium Steak — A Journey of Real Taste</div>
+          <div class="dish-desc">Thick-cut, seared to lock in the juices and topped with fresh rosemary. This is where quality meets the flame. Are you ready to take the first bite?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <p>The Sindhri Biryani is infused with the rich aroma of saffron and traditional spices — a tribute to the region's heritage. Their own words say it best: <strong>"Nothing beats the original."</strong> After one bite, you will agree completely.</p>
+    </div>
+
+    <p class="body-text">The premium steak is the restaurant's bold statement to the modern food lover. Thick-cut and seared to lock in every drop of juice, then finished with fresh rosemary — it is where quality meets the flame. A dish that proves Sindhri is not just a traditional eatery but a full dining destination.</p>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+    <h2 class="sec-title">Services Available</h2>
+    <div class="svc-grid">
+      <div class="svc-item"><span>✔</span> Delivery</div>
+      <div class="svc-item"><span>✔</span> Dine-in</div>
+      <div class="svc-item"><span>✔</span> Takeout</div>
+      <div class="svc-item"><span>✔</span> Reservations</div>
+      <div class="svc-item"><span>✔</span> Outdoor Seating</div>
+      <div class="svc-item"><span>✔</span> Online Booking</div>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+    <h2 class="sec-title">Practical Information</h2>
+    <table class="info-table">
+      <tr><td class="label">Address</td><td>New Bus Stand, Shikarpur Road, Sukkur Lines, Pakistan 65200</td></tr>
+      <tr><td class="label">Hours</td><td>Always open — 24 hours, 7 days a week</td></tr>
+      <tr><td class="label">Established</td><td>Since 2004 — over 20 years serving Sukkur</td></tr>
+      <tr><td class="label">Rating</td><td>92% recommend — based on 5,192 Facebook reviews</td></tr>
+    </table>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+    <h2 class="sec-title">Our Verdict</h2>
+    <div class="verdict">
+      <p>Twenty years in the restaurant business is not an accident. It is a daily commitment to quality that customers can taste in every single dish. Sindhri Restaurant has earned its place as Sukkur's most beloved dining destination — not through marketing, but through consistency.</p>
+      <p>Whether you are stopping in at midnight for a late dinner or booking a table for a family celebration, Sindhri is always open, always ready, and always delivering on its promise of real taste.</p>
+      <p>📍 Come for the Biryani. Stay for everything else. New Bus Stand, Shikarpur Road, Sukkur.</p>
+    </div>
+
+    <div class="contact-box">
+      <div class="contact-title">📞 Contact Sindhri Restaurant</div>
+      <div class="contact-grid">
+        <div class="contact-item"><span class="contact-icon">📱</span><div><span class="contact-label">Phone</span><span class="contact-val">0312 1786110</span></div></div>
+        <div class="contact-item"><span class="contact-icon">💬</span><div><span class="contact-label">WhatsApp</span><span class="contact-val">+92 300 2986698</span></div></div>
+        <div class="contact-item"><span class="contact-icon">✉️</span><div><span class="contact-label">Email</span><span class="contact-val">restaurantsindhri@gmail.com</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p><strong>Sindhri Restaurant</strong> — New Bus Stand, Shikarpur Road, Sukkur Lines, Pakistan</p>
+  <p style="margin-top:6px;">Since 2004 · Always Open · 92% Customer Satisfaction</p>
+</footer>
+
+</body>
+</html>
